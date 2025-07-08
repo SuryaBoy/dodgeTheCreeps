@@ -18,5 +18,11 @@ func _process(delta: float) -> void:
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies") :
-		body.queue_free()
 		queue_free()
+		if body.has_node("ExplosionAnimation"):
+			body.get_node("Sprite2D").hide()
+			body.get_node("ExplosionAnimation").show()
+			body.get_node("ExplosionAnimation").play("explosion")
+			body.get_node("ExplosionParticle").restart()
+			body.get_node("CollisionShape2D").set_deferred("disabled",true)
+		

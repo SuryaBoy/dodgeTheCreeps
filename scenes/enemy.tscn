@@ -1,10 +1,58 @@
-[gd_scene load_steps=4 format=3 uid="uid://cyb3a5yvu2m0h"]
+[gd_scene load_steps=16 format=3 uid="uid://cyb3a5yvu2m0h"]
 
 [ext_resource type="Script" uid="uid://cedrpd6v0tq8m" path="res://scripts/enemy.gd" id="1_md0e3"]
 [ext_resource type="Texture2D" uid="uid://dh350wteuypsx" path="res://assets/Asteroid 01_png_processed.png" id="2_4ra3w"]
+[ext_resource type="Texture2D" uid="uid://kqoojvwlf3x5" path="res://assets/explosion/Explosion01_Frame_01_png_processed.png" id="3_w8i8w"]
+[ext_resource type="Texture2D" uid="uid://yom5yq68m5s6" path="res://assets/explosion/Explosion01_Frame_02_png_processed.png" id="4_otmr2"]
+[ext_resource type="Texture2D" uid="uid://bvdl6n4yhcu15" path="res://assets/explosion/Explosion01_Frame_03_png_processed.png" id="5_wtq4b"]
+[ext_resource type="Texture2D" uid="uid://b8cihrkkl0c2v" path="res://assets/explosion/Explosion01_Frame_04_png_processed.png" id="6_j0cyh"]
+[ext_resource type="Texture2D" uid="uid://c3ryf4uyg0boq" path="res://assets/explosion/Explosion01_Frame_05_png_processed.png" id="7_g0wcc"]
+[ext_resource type="Texture2D" uid="uid://bh811geyrv1no" path="res://assets/explosion/Explosion01_Frame_06_png_processed.png" id="8_s1ycm"]
+[ext_resource type="Texture2D" uid="uid://cq7b725v3molh" path="res://assets/explosion/Explosion01_Frame_07_png_processed.png" id="9_shcg2"]
+[ext_resource type="Texture2D" uid="uid://bcp1pc0kg4ush" path="res://assets/explosion/Explosion01_Frame_08_png_processed.png" id="10_ile5s"]
+[ext_resource type="Texture2D" uid="uid://dv2wxs10amvgt" path="res://assets/explosion/Explosion01_Frame_09_png_processed.png" id="11_1x4g4"]
+[ext_resource type="Texture2D" uid="uid://culcfx1l12uo8" path="res://assets/particle/Proton_Small_png_processed.png" id="12_otmr2"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5uy6h"]
 radius = 16.0
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_2pwtc"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("3_w8i8w")
+}, {
+"duration": 1.0,
+"texture": ExtResource("4_otmr2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_wtq4b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_j0cyh")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_g0wcc")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_s1ycm")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_shcg2")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_ile5s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_1x4g4")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 7.0
+}]
+
+[sub_resource type="Gradient" id="Gradient_wtq4b"]
+colors = PackedColorArray(0.811765, 0.85098, 0.109804, 1, 0.815686, 0.211765, 0, 1)
 
 [node name="Enemy" type="CharacterBody2D" groups=["enemies"]]
 script = ExtResource("1_md0e3")
@@ -17,4 +65,37 @@ shape = SubResource("CircleShape2D_5uy6h")
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="."]
 
+[node name="ExplosionAnimation" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_2pwtc")
+animation = &"explosion"
+frame = 8
+frame_progress = 1.0
+
+[node name="ExplosionParticle" type="CPUParticles2D" parent="."]
+emitting = false
+amount = 16
+texture = ExtResource("12_otmr2")
+one_shot = true
+speed_scale = 2.0
+explosiveness = 1.0
+randomness = 0.3
+lifetime_randomness = 0.23
+local_coords = true
+emission_shape = 2
+emission_sphere_radius = 12.0
+direction = Vector2(0, 0)
+spread = 72.27
+gravity = Vector2(0, 0)
+initial_velocity_max = 20.0
+angular_velocity_min = -10.0
+angular_velocity_max = 10.0
+linear_accel_min = -20.0
+linear_accel_max = 20.0
+angle_min = -8.0
+angle_max = 8.0
+scale_amount_max = 2.0
+color_ramp = SubResource("Gradient_wtq4b")
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
+[connection signal="animation_finished" from="ExplosionAnimation" to="." method="_on_explosion_animation_animation_finished"]
+[connection signal="finished" from="ExplosionParticle" to="." method="_on_explosion_particle_finished"]
