@@ -6,6 +6,7 @@ const SPEED = 300.0
 @onready var bullet_scene = preload("res://scenes/bullet.tscn")
 @export var shoot_cooldown = 0.3
 @export var max_health = 3
+@export var game_over_scene : PackedScene
 var shoot_timer = 0.0
 var current_health
 
@@ -64,4 +65,6 @@ func take_damage():
 
 
 func game_over():
-	pass
+	var game_over = game_over_scene.instantiate()
+	get_tree().current_scene.add_child(game_over)
+	queue_free()
