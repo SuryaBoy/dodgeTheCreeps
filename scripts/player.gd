@@ -9,8 +9,10 @@ const SPEED = 300.0
 @export var game_over_scene : PackedScene
 var shoot_timer = 0.0
 var current_health
+var score = 0
 
 signal health_update(health)
+signal score_update(score)
 
 func _ready():
 	current_health = max_health
@@ -45,6 +47,7 @@ func shoot_bullet() :
 	var bullet = bullet_scene.instantiate()
 	bullet.position = position - Vector2(0,20)
 	get_tree().current_scene.add_child(bullet)
+	bullet.connect("add_score",add_score)
 
 
 func _on_player_area_body_entered(body: Node2D) -> void:
@@ -68,3 +71,7 @@ func game_over():
 	var game_over = game_over_scene.instantiate()
 	get_tree().current_scene.add_child(game_over)
 	queue_free()
+
+func add_score(amount):
+	score = score + amount
+	emit_signal("score_update",score)

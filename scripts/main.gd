@@ -5,10 +5,12 @@ extends Node
 @onready var enemy_spawn_point: Marker2D = $EnemySpawnPoint
 @onready var player: CharacterBody2D = $Player
 @onready var health_label: Label = $UiControl/HealthLabel
+@onready var score_label: Label = $UiControl/ScoreLabel
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	player.connect("health_update",update_health_label)
+	player.connect("score_update",update_score_label)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -24,3 +26,6 @@ func _on_enemy_spawn_timer_timeout() -> void:
 	
 func update_health_label(health):
 	health_label.text = "Health - " + str(health)
+	
+func update_score_label(score):
+	score_label.text = "Score - %d"%score
