@@ -1,7 +1,8 @@
-[gd_scene load_steps=4 format=3 uid="uid://bp8jqmnpj7af4"]
+[gd_scene load_steps=5 format=3 uid="uid://bp8jqmnpj7af4"]
 
 [ext_resource type="Texture2D" uid="uid://b3gye6f4dlahy" path="res://assets/Proton_Large_png_processed.png" id="1_mkf8s"]
 [ext_resource type="Script" uid="uid://svmpph8luc52" path="res://scripts/bullet.gd" id="1_y25gk"]
+[ext_resource type="AudioStream" uid="uid://b5hhktdi8t7e2" path="res://assets/sound/sfx/shoot.mp3" id="3_l5glv"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_y25gk"]
 radius = 8.0
@@ -14,5 +15,8 @@ texture = ExtResource("1_mkf8s")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="."]
 shape = SubResource("CircleShape2D_y25gk")
+
+[node name="BulletSound" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("3_l5glv")
 
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]

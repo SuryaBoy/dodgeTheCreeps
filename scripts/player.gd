@@ -10,6 +10,7 @@ const SPEED = 300.0
 var shoot_timer = 0.0
 var current_health
 var score = 0
+@onready var explosion_player: AudioStreamPlayer2D = $ExplosionPlayer
 
 signal health_update(health)
 signal score_update(score)
@@ -47,12 +48,14 @@ func shoot_bullet() :
 	var bullet = bullet_scene.instantiate()
 	bullet.position = position - Vector2(0,20)
 	get_tree().current_scene.add_child(bullet)
+	bullet.play_shoot_sound()
 	bullet.connect("add_score",add_score)
 
 
 func _on_player_area_body_entered(body: Node2D) -> void:
 	if body.is_in_group("enemies") :
 		if body.has_node("ExplosionAnimation"):
+			explosion_player.play()
 			body.get_node("Sprite2D").hide()
 			body.get_node("ExplosionAnimation").show()
 			body.get_node("ExplosionAnimation").play("explosion")

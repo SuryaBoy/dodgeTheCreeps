@@ -1,4 +1,4 @@
-[gd_scene load_steps=16 format=3 uid="uid://cyb3a5yvu2m0h"]
+[gd_scene load_steps=17 format=3 uid="uid://cyb3a5yvu2m0h"]
 
 [ext_resource type="Script" uid="uid://cedrpd6v0tq8m" path="res://scripts/enemy.gd" id="1_md0e3"]
 [ext_resource type="Texture2D" uid="uid://dh350wteuypsx" path="res://assets/Asteroid 01_png_processed.png" id="2_4ra3w"]
@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://bcp1pc0kg4ush" path="res://assets/explosion/Explosion01_Frame_08_png_processed.png" id="10_ile5s"]
 [ext_resource type="Texture2D" uid="uid://dv2wxs10amvgt" path="res://assets/explosion/Explosion01_Frame_09_png_processed.png" id="11_1x4g4"]
 [ext_resource type="Texture2D" uid="uid://culcfx1l12uo8" path="res://assets/particle/Proton_Small_png_processed.png" id="12_otmr2"]
+[ext_resource type="AudioStream" uid="uid://bmsqk21v14e5n" path="res://assets/sound/sfx/explosion1.mp3" id="13_wtq4b"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_5uy6h"]
 radius = 16.0
@@ -96,6 +97,10 @@ angle_max = 8.0
 scale_amount_max = 2.0
 color_ramp = SubResource("Gradient_wtq4b")
 
+[node name="ExplosionPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("13_wtq4b")
+
 [connection signal="screen_exited" from="VisibleOnScreenNotifier2D" to="." method="_on_visible_on_screen_notifier_2d_screen_exited"]
 [connection signal="animation_finished" from="ExplosionAnimation" to="." method="_on_explosion_animation_animation_finished"]
 [connection signal="finished" from="ExplosionParticle" to="." method="_on_explosion_particle_finished"]
+[connection signal="finished" from="ExplosionPlayer" to="." method="_on_explosion_player_finished"]

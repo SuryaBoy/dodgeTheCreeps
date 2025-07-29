@@ -6,6 +6,7 @@ extends Node
 @onready var player: CharacterBody2D = $Player
 @onready var health_label: Label = $UiControl/HealthLabel
 @onready var score_label: Label = $UiControl/ScoreLabel
+@onready var music_player: AudioStreamPlayer2D = $MusicPlayer
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -29,3 +30,7 @@ func update_health_label(health):
 	
 func update_score_label(score):
 	score_label.text = "Score - %d"%score
+
+
+func _on_music_player_finished() -> void:
+	music_player.play()

@@ -1,6 +1,7 @@
 extends Area2D
 
 @export var speed = 400
+@onready var bullet_sound: AudioStreamPlayer2D = $BulletSound
 
 signal add_score(amount)
 # Called when the node enters the scene tree for the first time.
@@ -22,9 +23,13 @@ func _on_body_entered(body: Node2D) -> void:
 		emit_signal("add_score",10)
 		queue_free()
 		if body.has_node("ExplosionAnimation"):
+			body.play_explosion_sound()
 			body.get_node("Sprite2D").hide()
 			body.get_node("ExplosionAnimation").show()
 			body.get_node("ExplosionAnimation").play("explosion")
 			body.get_node("ExplosionParticle").restart()
 			body.get_node("CollisionShape2D").set_deferred("disabled",true)
 		
+
+func play_shoot_sound():
+	bullet_sound.play()

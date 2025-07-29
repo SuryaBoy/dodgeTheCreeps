@@ -1,8 +1,9 @@
-[gd_scene load_steps=6 format=3 uid="uid://bwbasiswpnp2k"]
+[gd_scene load_steps=7 format=3 uid="uid://bwbasiswpnp2k"]
 
 [ext_resource type="Script" uid="uid://bbwa80fd8y1ib" path="res://scripts/player.gd" id="1_g2els"]
 [ext_resource type="PackedScene" uid="uid://bw57qdbvvk5wn" path="res://scenes/game_over_scene.tscn" id="2_dqkch"]
 [ext_resource type="Texture2D" uid="uid://lwe1vcruc4b1" path="res://assets/PlayerBlue_Frame_01_png_processed.png" id="2_qhqgy"]
+[ext_resource type="AudioStream" uid="uid://dxf7sy4vymsgw" path="res://assets/sound/sfx/explosion11.mp3" id="4_dqkch"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dqkch"]
 radius = 24.0
@@ -24,5 +25,8 @@ shape = SubResource("CircleShape2D_dqkch")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="PlayerArea"]
 shape = SubResource("CircleShape2D_g2els")
+
+[node name="ExplosionPlayer" type="AudioStreamPlayer2D" parent="."]
+stream = ExtResource("4_dqkch")
 
 [connection signal="body_entered" from="PlayerArea" to="." method="_on_player_area_body_entered"]
