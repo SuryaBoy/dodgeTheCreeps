@@ -1,0 +1,50 @@
+[gd_scene load_steps=6 format=3 uid="uid://drgpnm80mjmao"]
+
+[ext_resource type="Texture2D" uid="uid://c0vuv7wth4qsv" path="res://assets/background/PixelBackgroundSeamless.png" id="1_m10ct"]
+[ext_resource type="Script" uid="uid://b4ycinfg36a2c" path="res://scripts/parallax_background.gd" id="1_yqcdc"]
+[ext_resource type="Texture2D" uid="uid://8jgg3f7cfn7p" path="res://assets/background/planet08.png" id="3_r7lvs"]
+[ext_resource type="Texture2D" uid="uid://cse1sl3p5v78o" path="res://assets/background/planet07.png" id="4_ljpgv"]
+[ext_resource type="Texture2D" uid="uid://b7fkbi0durj8x" path="res://assets/background/planet04.png" id="5_bpahb"]
+
+[node name="ParallaxBackground" type="ParallaxBackground"]
+script = ExtResource("1_yqcdc")
+
+[node name="BackLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.3, 0.3)
+motion_mirroring = Vector2(0, 768)
+
+[node name="Sprite2D" type="Sprite2D" parent="BackLayer"]
+scale = Vector2(3, 3)
+texture = ExtResource("1_m10ct")
+centered = false
+
+[node name="PlanetLayer" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.5, 0.5)
+motion_mirroring = Vector2(0, 1000)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlanetLayer"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_r7lvs")
+centered = false
+
+[node name="PlanetLayer2" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.6, 0.6)
+motion_offset = Vector2(0, 300)
+motion_mirroring = Vector2(0, 1000)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlanetLayer2"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_ljpgv")
+centered = false
+offset = Vector2(500, 0)
+
+[node name="PlanetLayer3" type="ParallaxLayer" parent="."]
+motion_scale = Vector2(0.7, 0.7)
+motion_offset = Vector2(0, -500)
+motion_mirroring = Vector2(0, 1000)
+
+[node name="Sprite2D" type="Sprite2D" parent="PlanetLayer3"]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_bpahb")
+centered = false
+offset = Vector2(1000, 0)
