@@ -10,7 +10,9 @@ const SPEED = 300.0
 var shoot_timer = 0.0
 var current_health
 var score = 0
+var is_tilting = false
 @onready var explosion_player: AudioStreamPlayer2D = $ExplosionPlayer
+@onready var sprite_2d: AnimatedSprite2D = $Sprite2D
 
 signal health_update(health)
 signal score_update(score)
@@ -27,8 +29,17 @@ func _physics_process(delta: float) -> void:
 	var direction_y := Input.get_axis("ui_up", "ui_down")
 	if direction:
 		velocity.x = direction * SPEED
+		if direction == -1:
+			sprite_2d.flip_h = false
+		elif direction == 1:
+			sprite_2d.flip_h = true
+		if !is_tilting:
+			sprite_2d.play("tilt_animation")
+			is_tilting = true
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		is_tilting = false
+		sprite_2d.play("default")
 		
 	if direction_y:
 		velocity.y = direction_y * SPEED
