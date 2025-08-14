@@ -54,5 +54,8 @@ autoplay = true
 
 [node name="ParallaxBackground" parent="." instance=ExtResource("4_jyhfs")]
 
+[node name="RandomSpawnTimer" type="Timer" parent="."]
+
 [connection signal="timeout" from="EnemySpawnTimer" to="." method="_on_enemy_spawn_timer_timeout"]
 [connection signal="finished" from="MusicPlayer" to="." method="_on_music_player_finished"]
+[connection signal="timeout" from="RandomSpawnTimer" to="." method="_on_random_spawn_timer_timeout"]

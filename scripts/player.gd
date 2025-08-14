@@ -73,6 +73,10 @@ func _on_player_area_body_entered(body: Node2D) -> void:
 			body.get_node("ExplosionParticle").restart()
 			body.get_node("CollisionShape2D").set_deferred("disabled",true)
 			take_damage()
+		elif body is EnemyShip:
+			body.get_node("CollisionShape2D").set_deferred("disabled",true)
+			body.start_explosion()
+			take_damage()
 			
 func take_damage():
 	current_health = current_health - 1

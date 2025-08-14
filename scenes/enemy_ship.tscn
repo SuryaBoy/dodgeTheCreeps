@@ -1,0 +1,80 @@
+[gd_scene load_steps=16 format=3 uid="uid://drr2nvuwggpwd"]
+
+[ext_resource type="Script" uid="uid://b1u38b30xtcar" path="res://scripts/enemy_ship.gd" id="1_7ys1u"]
+[ext_resource type="Texture2D" uid="uid://ce77swsa4yhw5" path="res://assets/enemy_ships/Enemy02Green_Frame_1_png_processed.png" id="1_ntgws"]
+[ext_resource type="Texture2D" uid="uid://v52mvmoi10pq" path="res://assets/enemy_ships/Enemy02Red_Frame_1_png_processed.png" id="2_7ys1u"]
+[ext_resource type="Texture2D" uid="uid://jkcx1xbtru37" path="res://assets/enemy_ships/Enemy02_Teal_Frame_1_png_processed.png" id="3_so3v2"]
+[ext_resource type="Texture2D" uid="uid://kqoojvwlf3x5" path="res://assets/explosion/Explosion01_Frame_01_png_processed.png" id="4_0fnm1"]
+[ext_resource type="Texture2D" uid="uid://yom5yq68m5s6" path="res://assets/explosion/Explosion01_Frame_02_png_processed.png" id="5_r5ne8"]
+[ext_resource type="Texture2D" uid="uid://bvdl6n4yhcu15" path="res://assets/explosion/Explosion01_Frame_03_png_processed.png" id="6_yrdso"]
+[ext_resource type="Texture2D" uid="uid://b8cihrkkl0c2v" path="res://assets/explosion/Explosion01_Frame_04_png_processed.png" id="7_jjy4s"]
+[ext_resource type="Texture2D" uid="uid://c3ryf4uyg0boq" path="res://assets/explosion/Explosion01_Frame_05_png_processed.png" id="8_rtj1b"]
+[ext_resource type="Texture2D" uid="uid://bh811geyrv1no" path="res://assets/explosion/Explosion01_Frame_06_png_processed.png" id="9_ttaqv"]
+[ext_resource type="Texture2D" uid="uid://cq7b725v3molh" path="res://assets/explosion/Explosion01_Frame_07_png_processed.png" id="10_rvwsp"]
+[ext_resource type="Texture2D" uid="uid://bcp1pc0kg4ush" path="res://assets/explosion/Explosion01_Frame_08_png_processed.png" id="11_i43we"]
+[ext_resource type="Texture2D" uid="uid://dv2wxs10amvgt" path="res://assets/explosion/Explosion01_Frame_09_png_processed.png" id="12_qinby"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_vxovi"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("1_ntgws")
+}, {
+"duration": 1.0,
+"texture": ExtResource("2_7ys1u")
+}, {
+"duration": 1.0,
+"texture": ExtResource("3_so3v2")
+}],
+"loop": false,
+"name": &"default",
+"speed": 0.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("4_0fnm1")
+}, {
+"duration": 1.0,
+"texture": ExtResource("5_r5ne8")
+}, {
+"duration": 1.0,
+"texture": ExtResource("6_yrdso")
+}, {
+"duration": 1.0,
+"texture": ExtResource("7_jjy4s")
+}, {
+"duration": 1.0,
+"texture": ExtResource("8_rtj1b")
+}, {
+"duration": 1.0,
+"texture": ExtResource("9_ttaqv")
+}, {
+"duration": 1.0,
+"texture": ExtResource("10_rvwsp")
+}, {
+"duration": 1.0,
+"texture": ExtResource("11_i43we")
+}, {
+"duration": 1.0,
+"texture": ExtResource("12_qinby")
+}],
+"loop": false,
+"name": &"explosion",
+"speed": 10.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_vj0aa"]
+radius = 24.0
+
+[node name="EnemyShip" type="CharacterBody2D" groups=["enemies"]]
+script = ExtResource("1_7ys1u")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="."]
+sprite_frames = SubResource("SpriteFrames_vxovi")
+animation = &"explosion"
+autoplay = "default"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CircleShape2D_vj0aa")
+
+[connection signal="animation_finished" from="AnimatedSprite2D" to="." method="_on_animated_sprite_2d_animation_finished"]
