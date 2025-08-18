@@ -15,6 +15,10 @@ run/main_scene="uid://bfvmkho10gwig"
 config/features=PackedStringArray("4.4", "Mobile")
 config/icon="res://icon.svg"
 
+[autoload]
+
+GlobalAudioManager="*res://scripts/global_audio_manager.gd"
+
 [display]
 
 window/size/viewport_width=720

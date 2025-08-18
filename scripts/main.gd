@@ -20,6 +20,7 @@ func _ready() -> void:
 	player.connect("score_update",update_score_label)
 	screen_width = get_viewport().size.x
 	start_spawn_timer()
+	GlobalAudioManager.play_music(GlobalAudioManager.background_music)
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -21,6 +21,7 @@ func _physics_process(delta: float) -> void:
 func start_explosion():
 	speed = 0
 	animated_sprite_2d.play("explosion")
+	GlobalAudioManager.play_sound(GlobalAudioManager.explosion_1)
 
 
 func _on_animated_sprite_2d_animation_finished() -> void:
